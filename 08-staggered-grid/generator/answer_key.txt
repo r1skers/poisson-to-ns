@@ -1,0 +1,28 @@
+variant A N=16: K=None last max|r|=8.2911e-02 max|div|=8.2911e-02 max over recorded k of |max|r| - max|div|| = 1.4e-13 (14s)
+variant A N=32: K=None last max|r|=1.9938e-02 max|div|=1.9938e-02 max over recorded k of |max|r| - max|div|| = 5.7e-13 (31s)
+variant A N=64: K=None last max|r|=4.8981e-03 max|div|=4.8981e-03 max over recorded k of |max|r| - max|div|| = 1.8e-12 (56s)
+variant A N=128: K=None last max|r|=1.2144e-03 max|div|=1.2144e-03 max over recorded k of |max|r| - max|div|| = 9.0e-12 (113s)
+variant B N=16: K=1103 last max|r|=9.9197e-09 max|div|=9.9197e-09 max over recorded k of |max|r| - max|div|| = 3.2e-14 (113s)
+variant B N=32: K=4434 last max|r|=9.9802e-09 max|div|=9.9802e-09 max over recorded k of |max|r| - max|div|| = 1.1e-13 (113s)
+variant B N=64: K=17758 last max|r|=9.9944e-09 max|div|=9.9948e-09 max over recorded k of |max|r| - max|div|| = 4.6e-13 (116s)
+variant B N=128: K=71054 last max|r|=9.9953e-09 max|div|=9.9953e-09 max over recorded k of |max|r| - max|div|| = 4.8e-12 (136s)
+
+== answer key (only what the user established in the log) ==
+Q1: on the staggered grid, the divergence of the face gradient is the cell-centred 5-point Laplacian
+  cell by cell, walls included (D_h G_h = L_h), so div u_k = div u* - L_h phi_k = r_k at every sweep.
+  On 02's node grid the two central differences reach i-2, i, i+2 instead of i-1, i, i+1.
+  N=16: plain sum of div u* times h^2 = 1.1e-16
+  N=32: plain sum of div u* times h^2 = -6.9e-17
+  N=64: plain sum of div u* times h^2 = 2.3e-17
+  N=128: plain sum of div u* times h^2 = 8.7e-18
+Q2 (the parts in the log): next to one wall, B's new value = 3/4 of A's new value + 1/4 of the old
+  value. Under A a checkerboard error is multiplied by -1 every sweep (all real neighbours have the
+  opposite sign). Under B the mode cos(pi x) cos(pi y) is multiplied by cos(pi h) at every cell, walls
+  included, as on 02's node grid with reflect, so the stop counts are close to 02's.
+Q3: L_h is symmetric in the plain inner product, no weights needed; the right-hand side is a single
+  eigenmode, so plain CG stops after 1 step:
+  N=16: plain CG K=1, max|div| = 3.07e-12
+  N=32: plain CG K=1, max|div| = 2.79e-11
+  N=64: plain CG K=1, max|div| = 2.76e-10
+  N=128: plain CG K=1, max|div| = 2.14e-09
+done in 137s

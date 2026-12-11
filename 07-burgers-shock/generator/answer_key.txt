@@ -1,0 +1,19 @@
+== shock position at t = 0.4 (exact 0.85) ==
+N=50    steps=80    A: 0.8504   B: 0.8042
+N=100   steps=160   A: 0.8452   B: 0.8044
+N=200   steps=320   A: 0.8476   B: 0.8095
+N=400   steps=640   A: 0.8488   B: 0.8122
+N=800   steps=1280  A: 0.8494   B: 0.8135
+N=1600  steps=2560  A: 0.8497   B: 0.8142
+N=400 form A: fitted speed over 0.1 <= t <= 0.4: 1.5000
+N=400 form B: fitted speed over 0.1 <= t <= 0.4: 1.4120
+N=200: A min/max 1.000000/2.000000, B min/max 1.000000/2.000000
+
+== answer key (only what the user established in the log) ==
+flux balance: on a fixed interval around the shock the area under u grows at F(uL) - F(uR), with
+  F = u^2/2; a step that moves by dx_s adds (uL - uR) dx_s, so s = (F(uL) - F(uR)) / (uL - uR) = 1.5.
+  With viscosity, a shape-keeping wave U(x - s t) joining the same flat states has the same s = 1.5.
+prediction, uL=1.2, uR=0.4 (dt = 0.5 h / uL): shock at t = 0.4 at 0.25 + 0.8*0.4 = 0.57; form A:
+  N=200: A 0.5676
+  N=800: A 0.5694
+  N=1600: A 0.5697

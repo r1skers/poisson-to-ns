@@ -1,0 +1,89 @@
+<!-- Codex 绘图。数据来自题设 N=100 时台阶两侧的手算单步更新和线性插值。 -->
+<section id="burgers-shock-one-step">
+  <h2>同一个台阶走一步</h2>
+  <div class="shock-panels">
+    <div>
+      <h3>固定时刻看波形</h3>
+      <svg role="img" aria-labelledby="burgers-profile-title burgers-profile-desc">
+        <title id="burgers-profile-title">初始波形和第一步的写法 A、B</title>
+        <desc id="burgers-profile-desc">N 等于 100。两个相邻格点在 0.24 和 0.25。左端都是 2，右端由初始的 1 变为 A 的 1.375 和 B 的 1.25。A 穿过 1.5 的位置更靠右。</desc>
+        <line class="axis" x1="13%" x2="87%" y1="178" y2="178" />
+        <line class="axis" x1="13%" x2="13%" y1="24" y2="178" />
+        <line class="threshold" x1="13%" x2="87%" y1="96" y2="96" />
+        <line class="guide initial" x1="50%" x2="50%" y1="96" y2="178" />
+        <line class="guide method-b" x1="62.333333%" x2="62.333333%" y1="96" y2="178" />
+        <line class="guide method-a" x1="72.2%" x2="72.2%" y1="96" y2="178" />
+        <line class="profile initial" x1="13%" x2="87%" y1="24" y2="168" />
+        <line class="profile method-b" x1="13%" x2="87%" y1="24" y2="132" />
+        <line class="profile method-a" x1="13%" x2="87%" y1="24" y2="114" />
+        <circle class="mark initial" cx="50%" cy="96" r="3" />
+        <svg x="62.333333%" y="96" width="1" height="1" overflow="visible" aria-hidden="true">
+          <rect class="mark method-b" x="-3.5" y="-3.5" width="7" height="7" />
+        </svg>
+        <circle class="mark method-a" cx="72.2%" cy="96" r="4" />
+        <text x="10%" y="16" text-anchor="end">u</text>
+        <text class="tick" x="10%" y="29" text-anchor="end">2</text>
+        <text x="10%" y="101" text-anchor="end">1.5</text>
+        <text class="tick" x="10%" y="173" text-anchor="end">1</text>
+        <text x="90%" y="118">A</text>
+        <text x="90%" y="137">B</text>
+        <text class="tick" x="90%" y="173">初始</text>
+        <text class="tick" x="13%" y="199" text-anchor="middle">0.24</text>
+        <text class="tick" x="87%" y="199" text-anchor="middle">0.25</text>
+        <text x="95%" y="199">x</text>
+      </svg>
+    </div>
+    <div>
+      <h3>跟着交点看位置</h3>
+      <svg role="img" aria-labelledby="burgers-crossing-title burgers-crossing-desc">
+        <title id="burgers-crossing-title">激波的插值位置随时间变化</title>
+        <desc id="burgers-crossing-desc">两种方法从同一个初始插值位置 0.2450 出发。时间过了 0.0025，A 的位置是 0.2480，B 的位置约为 0.2467。</desc>
+        <line class="axis" x1="22%" x2="96%" y1="178" y2="178" />
+        <line class="axis" x1="22%" x2="22%" y1="24" y2="178" />
+        <line class="threshold" x1="65%" x2="65%" y1="24" y2="178" />
+        <line class="profile method-b" x1="22%" x2="65%" y1="150" y2="83.333333" />
+        <line class="profile method-a" x1="22%" x2="65%" y1="150" y2="30" />
+        <circle class="mark initial" cx="22%" cy="150" r="3.5" />
+        <svg x="65%" y="83.333333" width="1" height="1" overflow="visible" aria-hidden="true">
+          <rect class="mark method-b" x="-3.5" y="-3.5" width="7" height="7" />
+        </svg>
+        <circle class="mark method-a" cx="65%" cy="30" r="4" />
+        <text x="22%" y="16" text-anchor="middle">激波位置</text>
+        <text class="tick" x="19%" y="155" text-anchor="end">0.2450</text>
+        <text x="69%" y="35">A 0.2480</text>
+        <text x="69%" y="88">B 0.2467</text>
+        <text class="tick" x="22%" y="199" text-anchor="middle">0</text>
+        <text class="tick" x="65%" y="199" text-anchor="middle">0.0025</text>
+        <text x="95%" y="199">t</text>
+      </svg>
+    </div>
+  </div>
+</section>
+<style>
+  #burgers-shock-one-step .shock-panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--font-size-base, 14px) * 1.25);
+    margin-top: calc(var(--font-size-base, 14px) * .5);
+  }
+  #burgers-shock-one-step .shock-panels > div > svg { display: block; width: 100%; height: 209px; }
+  #burgers-shock-one-step text { fill: var(--foreground, CanvasText); font-variant-numeric: tabular-nums; }
+  #burgers-shock-one-step .tick { fill: var(--muted-foreground, CanvasText); }
+  #burgers-shock-one-step .axis { stroke: var(--border, GrayText); stroke-width: 1px; }
+  #burgers-shock-one-step .threshold {
+    stroke: var(--muted-foreground, GrayText);
+    stroke-width: 1px;
+    stroke-dasharray: 4 4;
+  }
+  #burgers-shock-one-step .initial { color: var(--muted-foreground, GrayText); }
+  #burgers-shock-one-step .method-a { color: var(--viz-series-1, var(--blue, LinkText)); }
+  #burgers-shock-one-step .method-b { color: var(--viz-series-2, var(--orange, CanvasText)); }
+  #burgers-shock-one-step .profile { stroke: currentColor; stroke-width: 2.25px; }
+  #burgers-shock-one-step .profile.initial { stroke-width: 1.3px; stroke-dasharray: 5 4; }
+  #burgers-shock-one-step .profile.method-b { stroke-dasharray: 5 3; }
+  #burgers-shock-one-step .guide { stroke: currentColor; stroke-width: 1px; opacity: .45; stroke-dasharray: 2 3; }
+  #burgers-shock-one-step .mark { fill: currentColor; }
+  @media (max-width: 590px) {
+    #burgers-shock-one-step .shock-panels { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,31 @@
+ran a N=16: K=312 last max|r|=7.418e-09 max|r_10|=3.0713893e-01 (0s)
+ran b N=16: K=315 last max|r|=7.267e-09 max|r_10|=3.0713893e-01 (0s)
+ran c N=16: K=316 last max|r|=9.822e-09 max|r_10|=3.0713893e-01 (0s)
+ran d N=16: K=317 last max|r|=8.662e-09 max|r_10|=3.0713893e-01 (0s)
+ran a N=32: K=None last max|r|=1.975e-02 max|r_10|=3.2338970e+00 (16s)
+ran b N=32: K=None last max|r|=1.124e-02 max|r_10|=3.2338970e+00 (31s)
+ran c N=32: K=None last max|r|=1.120e-03 max|r_10|=3.2338970e+00 (47s)
+ran d N=32: K=None last max|r|=1.679e-02 max|r_10|=3.2338970e+00 (62s)
+ran a N=64: K=25141 last max|r|=9.817e-09 max|r_10|=7.5523070e+00 (65s)
+ran b N=64: K=116067 last max|r|=9.983e-09 max|r_10|=7.5523070e+00 (77s)
+ran c N=64: K=42573 last max|r|=9.920e-09 max|r_10|=7.5523070e+00 (81s)
+ran d N=64: K=175108 last max|r|=9.988e-09 max|r_10|=7.5523070e+00 (98s)
+ran a N=128: K=1517 last max|r|=9.934e-09 max|r_10|=2.4365427e+01 (98s)
+ran b N=128: K=1571 last max|r|=1.000e-08 max|r_10|=2.4365427e+01 (99s)
+ran c N=128: K=1513 last max|r|=9.928e-09 max|r_10|=2.4365427e+01 (99s)
+ran d N=128: K=1532 last max|r|=9.944e-09 max|r_10|=2.4365427e+01 (100s)
+
+== answer key ==
+cause: A_h (mirrored ghosts) is NOT symmetric in the plain inner product: boundary rows have
+       coefficient 2 on the mirrored neighbour. It is self-adjoint in the trapezoid-weighted inner
+       product (weights 1, 1/2, 1/4 = 01's left null vector). Plain CG assumes symmetry.
+N=16: plain-CG K a/b/c/d = 312, 315, 316, 317; a vs c first differ (rel > 1e-6) at k=16
+N=32: plain-CG K a/b/c/d = None, None, None, None; a vs c first differ (rel > 1e-6) at k=15
+N=64: plain-CG K a/b/c/d = 25141, 116067, 42573, 175108; a vs c first differ (rel > 1e-6) at k=18
+N=128: plain-CG K a/b/c/d = 1517, 1571, 1513, 1532; a vs c first differ (rel > 1e-6) at k=13
+N=16: FIX weighted inner product K=17 (max error mod means 8.544922e-04)
+N=32: FIX weighted inner product K=42 (max error mod means 2.153185e-04)
+N=64: FIX weighted inner product K=89 (max error mod means 5.404154e-05)
+N=128: FIX weighted inner product K=182 (max error mod means 1.353688e-05)
+symmetry N=16 random x,y: <x,Ay>-<Ax,y> plain -3.3593e+03, weighted 3.64e-12
+done in 101s

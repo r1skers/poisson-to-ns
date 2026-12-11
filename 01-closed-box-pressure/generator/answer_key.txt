@@ -1,0 +1,22 @@
+ran A N=16: K=1104 last max|r|=9.839475e-09 (0.0s)
+ran B N=16: K=None last max|r|=1.302083e-03 (4.5s)
+ran A N=32: K=4435 last max|r|=9.960665e-09 (4.6s)
+ran B N=32: K=None last max|r|=3.255208e-04 (10.1s)
+ran A N=64: K=17759 last max|r|=9.995226e-09 (10.9s)
+ran B N=64: K=None last max|r|=8.138021e-05 (19.6s)
+ran A N=128: K=71062 last max|r|=9.996157e-09 (26.6s)
+ran B N=128: K=None last max|r|=2.034505e-05 (47.2s)
+
+== answer key ==
+A N=16: K=1104 vs Dirichlet-sin formula 1104
+A N=32: K=4435 vs Dirichlet-sin formula 4435
+A N=64: K=17759 vs Dirichlet-sin formula 17759
+A N=128: K=71062 vs Dirichlet-sin formula 71054
+B N=16: plateau 1.302083e-03 vs h^2/3 1.302083e-03; mean slope 1.271566e-06/iter vs h^4/12 1.271566e-06
+B N=32: plateau 3.255208e-04 vs h^2/3 3.255208e-04; mean slope 7.947286e-08/iter vs h^4/12 7.947286e-08
+B N=64: plateau 8.138021e-05 vs h^2/3 8.138021e-05; mean slope 4.967054e-09/iter vs h^4/12 4.967054e-09
+B N=128: plateau 2.034505e-05 vs h^2/3 2.034505e-05; mean slope 3.104409e-10/iter vs h^4/12 3.104409e-10
+N=32 weighted mean 3.255208e-04 (h^2/3=3.255208e-04); simple mean 1.041667e-02 (h/3=1.041667e-02)
+N=32 subtract weighted mean: K=7555 last max|r|=9.999e-09
+N=32 subtract simple mean: K=None last max|r|=1.009115e-02 vs |h^2/3-h/3|=1.009115e-02
+done in 49.5s

@@ -1,0 +1,31 @@
+ran N=16: K=1103 max|r|=9.967788e-09 max|div u_K|=1.8842549e-01 (0.0s)
+ran N=32: K=4434 max|r|=9.993499e-09 max|div u_K|=4.7448547e-02 (0.1s)
+ran N=64: K=17759 max|r|=9.991357e-09 max|div u_K|=1.1883607e-02 (0.7s)
+ran N=128: K=71058 max|r|=9.999759e-09 max|div u_K|=2.9722519e-03 (7.2s)
+
+== answer key ==
+cause: L (compact 5-point) != div_h grad_h (wide 2h stencil) on the collocated grid;
+       div_h u_k = -r_k + (L - D G) phi_k, L = -A_h  =>  floor = max|(L - D G) phi|
+N=16: K=1103 vs single-mode formula 1103; r0 1.9612618318e+01 vs 2 pi N sin(pi/N) 1.9612618318e+01
+       floor 1.8842549064e-01 vs 2 pi N sin(pi/N) sin^2(pi/2N) 1.8842548077e-01  (~ pi^4 h^2/2 = 1.902521e-01)
+       identity residuals 1.42e-14 / 1.42e-14; max|div u_K + floor*C| 9.87e-09; curve rel dev 3.96e-13; residual-curve rel dev 2.36e-07
+       max|div_h u_s| 7.82e-14; max|u_K - u_s| 3.018241e-02; max|phi - psi| (means removed) 3.214829e-03
+N=32: K=4434 vs single-mode formula 4434; r0 1.9707515391e+01 vs 2 pi N sin(pi/N) 1.9707515391e+01
+       floor 4.7448546578e-02 vs 2 pi N sin(pi/N) sin^2(pi/2N) 4.7448536610e-02  (~ pi^4 h^2/2 = 4.756303e-02)
+       identity residuals 1.51e-14 / 1.51e-14; max|div u_K + floor*C| 9.97e-09; curve rel dev 5.76e-12; residual-curve rel dev 1.35e-06
+       max|div_h u_s| 1.28e-13; max|u_K - u_s| 7.563815e-03; max|phi - psi| (means removed) 8.033200e-04
+N=64: K=17759 vs single-mode formula 17758; r0 1.9731282585e+01 vs 2 pi N sin(pi/N) 1.9731282585e+01
+       floor 1.1883606980e-02 vs 2 pi N sin(pi/N) sin^2(pi/2N) 1.1883597001e-02  (~ pi^4 h^2/2 = 1.189076e-02)
+       identity residuals 3.55e-14 / 3.55e-14; max|div u_K + floor*C| 9.98e-09; curve rel dev 8.33e-11; residual-curve rel dev 6.05e-06
+       max|div_h u_s| 2.13e-13; max|u_K - u_s| 1.892095e-03; max|phi - psi| (means removed) 2.008062e-04
+N=128: K=71058 vs single-mode formula 71054; r0 1.9737227069e+01 vs 2 pi N sin(pi/N) 1.9737227069e+01
+       floor 2.9722518784e-03 vs 2 pi N sin(pi/N) sin^2(pi/2N) 2.9722418910e-03  (~ pi^4 h^2/2 = 2.972690e-03)
+       identity residuals 7.11e-14 / 7.11e-14; max|div u_K + floor*C| 9.99e-09; curve rel dev 1.77e-09; residual-curve rel dev 1.54e-05
+       max|div_h u_s| 3.77e-13; max|u_K - u_s| 4.730961e-04; max|phi - psi| (means removed) 5.020041e-05
+floor ratio N=16/32: 3.971154
+floor ratio N=32/64: 3.992773
+floor ratio N=64/128: 3.998183
+grad_h of (-1)^i: max 0.0e+00; A_h of it: max 1.024e+03
+grad_h of (-1)^j: max 0.0e+00; A_h of it: max 1.024e+03
+grad_h of (-1)^(i+j): max 0.0e+00; A_h of it: max 2.048e+03
+done in 19.6s

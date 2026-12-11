@@ -1,0 +1,33 @@
+== eps = 0.01: max nodal error and min u ==
+N=10  : central err 6.961e-01 min -6.961e-01 | upwind err 9.086e-02 min 0.000e+00
+N=20  : central err 4.353e-01 min -4.286e-01 | upwind err 1.599e-01 min 0.000e+00
+N=40  : central err 1.932e-01 min -1.111e-01 | upwind err 2.036e-01 min 0.000e+00
+N=50  : central err 1.353e-01 min 0.000e+00 | upwind err 1.980e-01 min 0.000e+00
+N=80  : central err 5.574e-02 min 0.000e+00 | upwind err 1.579e-01 min 0.000e+00
+N=160 : central err 1.213e-02 min 0.000e+00 | upwind err 9.219e-02 min 0.000e+00
+N=320 : central err 3.021e-03 min 0.000e+00 | upwind err 5.068e-02 min 0.000e+00
+N=640 : central err 7.490e-04 min 0.000e+00 | upwind err 2.698e-02 min 0.000e+00
+N=50 central: u[0:5] = [0. 0. 0. 0. 0.], u[-3:] = [0. 0. 1.]
+
+== answer key (only what the user established in the log) ==
+central, P = h/(2 eps): u_j = (1+P)/2 u_{j-1} + (1-P)/2 u_{j+1}: weights nonnegative iff P <= 1.
+  Discrete solution u_j = (r^j - 1)/(r^N - 1), r = (1+P)/(1-P); exact needs r = e^{2P}.
+  P > 1 -> r < 0 -> alternating (sawtooth), undershoot u_{N-1} ~ 1/r. P = 1 -> the u_{j+1} weight
+  is 0 -> u_j = u_{j-1} = ... = 0, then u_N = 1.
+  N=10: P=5.0, r=-1.5000, max|solve - closed form| = 5.6e-17, u_(N-1) = -0.6961
+  N=20: P=2.5, r=-2.3333, max|solve - closed form| = 1.1e-16, u_(N-1) = -0.4286
+  N=40: P=1.25, r=-9.0000, max|solve - closed form| = 1.1e-16, u_(N-1) = -0.1111
+upwind = central with eps + h/2 (first difference = central difference - (h/2) second difference):
+  numerical diffusion h/2; r = 1 + 2P > 0 always -> monotone; layer too thick at coarse N; error O(h).
+  N=10: max|upwind - central(eps + h/2)| = 4.2e-17
+  N=40: max|upwind - central(eps + h/2)| = 5.6e-17
+  N=160: max|upwind - central(eps + h/2)| = 0.0e+00
+prediction, eps = 0.001: no negative values iff P <= 1 iff h <= 2 eps iff N >= 500.
+  N=499: min u = -1.001e-03, monotone False
+  N=500: min u = 0.000e+00, monotone True
+  N=501: min u = 0.000e+00, monotone True
+goal 3: a three-point scheme with r = e^{h/eps} (-r u_{j-1} + (r+1) u_j - u_{j+1} = 0, the user's form;
+  equivalently eps_eff = (h/2) coth(P) with a central first difference) gives exact nodal values.
+  N=10: fitted max nodal error 6.9e-17
+  N=20: fitted max nodal error 9.6e-17
+  N=40: fitted max nodal error 9.7e-17

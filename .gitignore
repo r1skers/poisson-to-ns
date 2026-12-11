@@ -1,0 +1,8 @@
+# Claude 写（2026-12-11）：只排除缓存和编辑器设置。
+__pycache__/
+.pytest_cache/
+.vscode/
+
+# 含个人信息，只留在本地（2026-12-11 用户决定）
+CLAUDE.md
+AGENTS.md
